@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Herb Garden</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>Virtual Herb Garden</h1>
+        <p>Design your garden, simulate growth, harvest herbs, and get recipe ideas.</p>
+    </header>
+
+    <main>
+        <section class="garden-panel">
+            <h2>Garden Grid (5x5)</h2>
+            <div id="garden-grid" class="garden-grid"></div>
+        </section>
+
+        <section class="controls-panel">
+            <h2>Add a Plant</h2>
+            <form id="add-plant-form">
+                <label>
+                    Herb:
+                    <select id="herb-name">
+                        <optgroup label="Herbs">
+                            <option value="Basil">Basil</option>
+                            <option value="Mint">Mint</option>
+                            <option value="Rosemary">Rosemary</option>
+                            <option value="Coriander">Coriander</option>
+                            <option value="Thyme">Thyme</option>
+                            <option value="Oregano">Oregano</option>
+                            <option value="Parsley">Parsley</option>
+                            <option value="Sage">Sage</option>
+                            <option value="Lavender">Lavender</option>
+                            <option value="Dill">Dill</option>
+                        </optgroup>
+                    
+                        <optgroup label="Leafy Greens">
+                            <option value="Spinach">Spinach</option>
+                            <option value="Lettuce">Lettuce</option>
+                            <option value="Kale">Kale</option>
+                        </optgroup>
+                    
+                        <optgroup label="Vegetables">
+                            <option value="Tomato">Tomato</option>
+                            <option value="Chili Pepper">Chili Pepper</option>
+                            <option value="Carrot">Carrot</option>
+                            <option value="Onion">Onion</option>
+                        </optgroup>
+                    </select>
+                    
+                </label>
+
+                <label>
+                    Row (0-4):
+                    <input type="number" id="row-index" min="0" max="4" required>
+                </label>
+
+                <label>
+                    Col (0-4):
+                    <input type="number" id="col-index" min="0" max="4" required>
+                </label>
+
+                <button type="submit">Add Plant</button>
+            </form>
+
+            <div id="selected-plant-info" class="selected-plant-info">
+                <h3>Selected Plant</h3>
+                <div id="plant-details">No plant selected.</div>
+                <div class="selected-buttons">
+                    <button id="water-btn" disabled>Water</button>
+                    <button id="harvest-btn" disabled>Harvest</button>
+                    <button id="remove-btn" disabled>Remove</button>
+                </div>
+            </div>
+
+            <section class="recipes-panel">
+                <h2>Recipes</h2>
+                <p id="recipes-title">Select a harvested plant to see recipes.</p>
+                <ul id="recipes-list"></ul>
+            </section>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
